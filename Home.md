@@ -19,6 +19,7 @@
     - Moving players to spectators is done via providing empty array as a team argument to `Move Player to Team`. This is an undocumented hack.
 
 ### General workshop findings
+- Known [workshop bugs](https://workshop.codes/wiki/articles/ow2-workshop-changesbugs).
 - The general Ultimate Generation setting multiplies with specific ones (combat/passive). So when you set passive generation to say 200% and general to 200%, your passive will result in 400%.
 - Match time is not editable in Elimination, using `Set Match Time` or Pause / Unpause simply resets it.
 - There can only be one instance of a unique global rule running at a time (same rule wont execute if conditions went false->true while it is still running), so there typically is no need to worry about reentrancy.
@@ -32,3 +33,4 @@
 - For adding anything that might require knowing trajectory / target of a projectile see the following modes: https://workshop.codes/2VCTC, https://workshop.codes/XWAGN.
 - `Small Message` can be quite unreliable as its mechanics are vague, especially with string evaluation (it will only eval at the end of rule and not always with freshest values). Be careful using dynamic strings with it. For debugging prefer `Log To Inspector`.
 - Do not store arrays inside arrays anywhere at all, support for multidimensional arrays is very limited and a source of bugs and inconsistencies.
+- Player position can be below 0 despite being on the island. For instance Mercy will be at -0.5 vertically if she's on the ground during ultimate.

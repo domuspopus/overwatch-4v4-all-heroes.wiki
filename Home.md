@@ -1,6 +1,6 @@
 ### Hero balancing notes
 - Main idea is for every hero to be somewhat viable or at least fun. Given low cooldowns best to keep an eye on hard to kill characters (Zarya with near infinite bubbles was a big reason this mode even exists). Heroes that barely work in this mode sometime require more drastic tweaks or extra abilities yet should still feel same as base game. 
-- The balancing is done via hero settings and not of workshop rules whenever possible as it's less prone to bugs and quirks. Tho settings only allow base % changes (opposed to exact numbers) which means we need to be careful about breakpoints sometime.
+- The balancing is done via hero settings and instead of workshop rules whenever possible as it's less prone to bugs and quirks. However settings only allow base % changes (opposed to exact numbers) which means we need to be careful about breakpoints sometime.
 - Some archived [balancing thoughts](https://github.com/domuspopus/overwatch-4v4-all-heroes/issues/5).
 
 ### Implementation details

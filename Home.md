@@ -20,7 +20,7 @@
 
 ### General workshop findings
 - Known [workshop bugs](https://workshop.codes/wiki/articles/ow2-workshop-changesbugs).
-- The general Ultimate Generation setting multiplies with specific ones (combat/passive). So when you set passive generation to say 200% and general to 200%, your passive will result in 400%.
+- The general Ultimate Generation setting multiplies with specific ones (combat/passive). So when you set combat generation to say 300% and general to 200%, your combat generation will result in 600%. Hero specific settings override these.
 - Match time is not editable in Elimination, using `Set Match Time` or Pause / Unpause simply resets it.
 - There can only be one instance of a unique global rule running at a time (same rule wont execute if conditions went false->true while it is still running), so there typically is no need to worry about reentrancy.
     - For event rules it also _somewhat_ applies but uniqueness depends also on event subject and type.

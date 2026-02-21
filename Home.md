@@ -6,6 +6,7 @@
 
 ### Implementation details
 - Several unique features rely on spawning temporary dummy bots into the match. Doing that unfortunately causes considerable performance spikes so any new additions should keep that in mind.
+- Most of the extra features and effects are disabled during the in between rounds slow-mo stage. This is due to what we consider round "end" which is where we do all the cleanup and resets. This however can be confusing (and lame) for the player so it might be good in the future to consider reworking it (not an easy task).
 - `Temp` variables (GTemp, PTemp, GTempArray*...) are used for short lived, disposable variables within their context (player or global). This is future-proofing to avoid running into variable limit.
 - We currently do not check for Sombra hack status effect when executing certain faux abilities as it's too troublesome given we need to detect only the initial phase of it (silenced - when it disables abilities) and it's not straightforward to do. See https://github.com/domuspopus/overwatch-4v4-all-heroes/commit/4568175704f6bb8ed586de94cc738ab0b38ea247.
 

@@ -1,11 +1,12 @@
 ### Hero balancing notes
 - Main idea is for every hero to be somewhat viable or at least fun. Given low cooldowns best to keep an eye on hard to kill characters (Zarya with near infinite bubbles was a big reason this mode even exists). Heroes that barely work in this mode sometime require more drastic tweaks or extra abilities yet should still feel same as base game. 
 - The balancing is done via hero settings instead of workshop rules whenever possible as it's less prone to bugs and quirks. However settings only allow base % changes (opposed to exact numbers) which means we need to be careful about breakpoints sometimes.
+- Global role passives can be a big annoyance balance wise as they don't help this mode. Wherever applies I try to negate their effect (disabling them outright is not completely viable - see v1.8.2 changelog).
 - Some archived [balancing thoughts](https://github.com/domuspopus/overwatch-4v4-all-heroes/issues/5).
 
 ### Implementation details
-- Tips text alignment is done via ad-hoc padding, if languages are added it would be better to rework.
-- `Temp` variables (GTemp, PTemp, GTempArray*...) are used for short lived, disposable variables within their context (player or global).
+- Several unique features rely on spawning temporary dummy bots into the match. Doing that unfortunately causes considerable performance spikes so any new additions should keep that in mind.
+- `Temp` variables (GTemp, PTemp, GTempArray*...) are used for short lived, disposable variables within their context (player or global). This is future-proofing to avoid running into variable limit.
 - We currently do not check for Sombra hack status effect when executing certain faux abilities as it's too troublesome given we need to detect only the initial phase of it (silenced - when it disables abilities) and it's not straightforward to do. See https://github.com/domuspopus/overwatch-4v4-all-heroes/commit/4568175704f6bb8ed586de94cc738ab0b38ea247.
 
 ### Round boundaries
@@ -34,3 +35,4 @@
 - `Small Message` can be quite unreliable as its mechanics are vague, especially with string evaluation (it will only eval at the end of rule and not always with freshest values). Be careful using dynamic strings with it. For debugging prefer `Log To Inspector`.
 - Do not store arrays inside arrays anywhere at all, support for multidimensional arrays is very limited and a source of bugs and inconsistencies.
 - Player position can be below 0 despite being on the island. For instance Mercy will be at -0.5 vertically if she's on the ground during ultimate.
+- Invoking `Damage` with a null damager argument does not initiate `Player Received Damage` event (possibly same story with `Player Received Healing`). `Player Received Healing` does not fire on global heal passive IF the damage done was self damage.
